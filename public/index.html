@@ -1,0 +1,53 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>AI Meeting Summarizer - Demo</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="container">
+    <h1>AI Meeting Summarizer — Demo</h1>
+
+    <section class="card">
+      <h2>1) Upload meeting file (.txt, .csv, .pdf)</h2>
+      <input id="fileInput" type="file" accept=".txt,.csv,.pdf" />
+      <button id="uploadBtn">Upload & Extract</button>
+      <p id="uploadStatus" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>2) Review content (edit if needed)</h2>
+      <label>Template:
+        <select id="templateSelect">
+          <option value="detailed">Detailed</option>
+          <option value="executive">Executive</option>
+          <option value="action">Action-focused</option>
+        </select>
+      </label>
+      <textarea id="contentArea" rows="10" placeholder="Uploaded content will appear here..."></textarea>
+      <label>Custom instructions (optional)</label>
+      <input id="customInstr" type="text" placeholder="Focus on action items, or highlight decisions..." />
+      <button id="generateBtn">Generate Summary (AI)</button>
+      <p id="generateStatus" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>3) Edit summary & share</h2>
+      <textarea id="summaryArea" rows="10" placeholder="AI summary will appear here..."></textarea>
+      <input id="emailRecipients" type="text" placeholder="Recipients (comma-separated)" />
+      <input id="emailSubject" type="text" placeholder="Email subject (optional)" />
+      <button id="sendEmailBtn">Send Email</button>
+      <p id="emailStatus" class="muted"></p>
+    </section>
+
+    <section class="card">
+      <h2>History (recent uploads & generations)</h2>
+      <ul id="historyList"></ul>
+    </section>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
